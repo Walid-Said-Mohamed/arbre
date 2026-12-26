@@ -35,7 +35,7 @@ function etat(texte, erreur = false) { $('#etat').textContent = texte; $('#etat'
 
 /* ---------- Dessin ---------- */
 
-const COULEURS = { foyer: '#D6C6A8', p0: '#A3B18A', p1: '#B08D75', p2: '#C9AE74', p3: '#C9A79C', conjoint: '#4F5D50', autre: '#EAE1D0' };
+const COULEURS = { foyer: '#D6C6A8', p0: '#A3B18A', p1: '#B08D75', p2: '#C9AE74', p3: '#C9A79C', conjoint: '#4F5D50', autre: '#EAE1D0', isole: '#FBF7EF' };
 const F_NOM = "19px 'Petit Formal Script', Amiri, 'Palatino Linotype', serif";
 const F_TXT = "600 16px 'Cormorant Garamond', Amiri, Garamond, 'Palatino Linotype', serif";
 const STYLE_SVG = `
@@ -110,11 +110,37 @@ function traits(pl) {
 }
 
 let plan = null;
+
+// Couleur de chaque case et légende, selon la vue choisie sur cet appareil.
+const parGeneration = () => localStorage.getItem('couleurs') === 'generation';
+const ANCETRES = ['foyer', 'p0', 'p1', 'conjoint', 'p2', 'p3'], DESCENDANTS = ['foyer', 'autre', 'p3', 'p2', 'p0', 'p1', 'conjoint'];
+function nomGeneration(n) {
+  if (n === 0) return 'Génération de ' + nomComplet(personne(donnees, donnees.ref));
+  if (n === -1) return 'Parents, oncles et tantes';
+  if (n === 1) return 'Enfants, neveux et nièces';
+  const t = 'arrière-'.repeat(Math.abs(n) - 2) + (n < 0 ? 'grands-parents' : 'petits-enfants');
+  return t[0].toUpperCase() + t.slice(1);
+}
+function coloration() {
+  if (!donnees.ref) return { teintes: new Map(), legende: [] };
+  if (parGeneration()) {
+    const lies = new Set(composantes(donnees).find(c => c.includes(donnees.ref))), g0 = plan.cases.get(donnees.ref).g;
+    const ecart = id => plan.cases.get(id).g - g0, teinte = n => (n > 0 ? DESCENDANTS[n % 7] : ANCETRES[-n % 6]);
+    const legende = [...new Set([...lies].map(ecart))].sort((a, b) => a - b).map(n => [teinte(n), nomGeneration(n)]);
+    if (lies.size < donnees.personnes.length) legende.push(['isole', 'Sans lien']);
+    return { teintes: new Map(donnees.personnes.map(p => [p.id, lies.has(p.id) ? teinte(ecart(p.id)) : 'isole'])), legende };
+  }
+  const teintes = branches(donnees), presentes = new Set(teintes.values()), nom = id => nomComplet(personne(donnees, id));
+  const noms = { foyer: 'Foyer de ' + nom(donnees.ref), conjoint: 'Belle-famille', autre: 'Sans lien' };
+  parents(donnees, donnees.ref).forEach((id, i) => { noms['p' + i] = 'Branche de ' + nom(id); });
+  return { teintes, legende: Object.keys(COULEURS).filter(b => presentes.has(b) && noms[b]).map(b => [b, noms[b]]) };
+}
+
 function contenu(interactif) {
-  const br = branches(donnees);
+  const { teintes } = coloration();
   let s = `<style>${STYLE_SVG}</style>${traits(plan)}`;
   for (const p of donnees.personnes) {
-    const c = plan.cases.get(p.id), b = br.get(p.id), x = c.x - LARG / 2, lignes = plan.lignes.get(p.id);
+    const c = plan.cases.get(p.id), b = teintes.get(p.id), x = c.x - LARG / 2, lignes = plan.lignes.get(p.id);
     const total = lignes.reduce((n, l) => n + l[2], 0);
     let y = c.y + (c.h - total) / 2 - 6;
     const sel = interactif && p.id === choisi;
@@ -147,10 +173,8 @@ function peindre() {
   $('#vide').hidden = donnees.personnes.length > 0;
   $('#barre').hidden = !choisi;
   if (choisi) $('#barre strong').textContent = nomComplet(personne(donnees, choisi));
-  const presentes = new Set(branches(donnees).values()), nom = id => esc(nomComplet(personne(donnees, id)));
-  const noms = donnees.ref ? { foyer: 'Foyer de ' + nom(donnees.ref), conjoint: 'Belle-famille', autre: 'Sans lien' } : {};
-  if (donnees.ref) parents(donnees, donnees.ref).forEach((id, i) => { noms['p' + i] = 'Branche de ' + nom(id); });
-  $('#legende').innerHTML = Object.keys(COULEURS).filter(b => presentes.has(b) && noms[b]).map(b => `<li><i style="background:${COULEURS[b]}"></i>${noms[b]}</li>`).join('');
+  $('#legende').innerHTML = coloration().legende.map(([b, nom]) => `<li><i style="background:${COULEURS[b]}"></i>${esc(nom)}</li>`).join('');
+  $('[data-action=couleurs]').textContent = parGeneration() ? 'Colorer par branche' : 'Colorer par génération';
 }
 
 /* ---------- Déplacement et zoom ---------- */
@@ -471,6 +495,7 @@ const ACTIONS = {
     remplacer(passe.pop()); passe.pop(); // remplacer() vient d'empiler l'état annulé
     etat('Modification annulée.');
   },
+  couleurs() { localStorage.setItem('couleurs', parGeneration() ? 'branche' : 'generation'); peindre(); },
   imprimer: () => imprimer(false),
   pdf: () => imprimer(true),
   image: () => enregistrerImage().catch(e => etat(e.message, true)),
