@@ -23,6 +23,7 @@ button.principal { background: var(--foret); border-color: var(--foret); color: 
 button.principal:hover { background: #3f4b40; }
 :focus-visible { outline: 3px solid var(--foret); outline-offset: 2px; }
 #toile g:focus { outline: none; }
+#logo { position: absolute; left: 1rem; top: 50%; height: min(3.6rem, 80%); transform: translateY(-50%); }
 #ouvrir-menu { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); }
 
 #menu { inset: 4.5rem 1rem auto auto; padding: .4rem; border: 1px solid var(--brun); border-radius: 4px; background: var(--papier); color: inherit; box-shadow: 0 6px 24px #362c2240; }
@@ -68,7 +69,7 @@ p.erreur:empty { display: none; }
   body:has(#barre:not([hidden])) #legende { display: none; }
   #barre strong { width: 100%; margin: 0; text-align: center; }
   .champs { grid-template-columns: 1fr; }
-  header { padding-inline: 1rem 6rem; }
+  header { padding-inline: 4.5rem 6rem; }
 }
 @media print {
   html, body { height: auto; }

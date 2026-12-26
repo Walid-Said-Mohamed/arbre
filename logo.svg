@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<path d="M54 8H458A46 46 0 0 0 504 54V458A46 46 0 0 0 458 504H54A46 46 0 0 0 8 458V54A46 46 0 0 0 54 8Z" fill="#4F5D50"/><path d="M74 28H438A46 46 0 0 0 484 74V438A46 46 0 0 0 438 484H74A46 46 0 0 0 28 438V74A46 46 0 0 0 74 28Z" fill="none" stroke="#D6C6A8" stroke-width="5"/>
+<g transform="translate(28 24) scale(.89)"><g fill="none" stroke="#D6C6A8" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="11" d="M256 330V196M256 300C254 262 212 250 196 204M256 300C258 262 300 250 316 204"/>
+<path stroke-width="11" d="M256 344C244 300 178 292 142 238M256 344C268 300 334 292 370 238M256 366C236 326 176 326 122 300M256 366C276 326 336 326 390 300"/></g>
+<path fill="#D6C6A8" d="M250 262H262C264 372 274 396 318 420C290 418 274 416 256 428C238 416 222 418 194 420C238 396 248 372 250 262Z"/>
+<g transform="translate(256 196) rotate(0) scale(1.12)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#F4EFE6"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(196 204) rotate(-24) scale(1)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#A3B18A"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(316 204) rotate(24) scale(1)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#A3B18A"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(142 238) rotate(-52) scale(1)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#D6C6A8"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(370 238) rotate(52) scale(1)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#D6C6A8"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(122 300) rotate(-86) scale(0.94)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#C08F70"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(390 300) rotate(86) scale(0.94)"><path d="M0 6C-31 -16 -33 -56 0 -94C33 -56 31 -16 0 6Z" fill="#C08F70"/><path d="M0 0V-62" stroke="#4F5D50" stroke-width="4" stroke-linecap="round" opacity=".55"/></g></g>
+</svg>
