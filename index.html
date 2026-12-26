@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EFE6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://api.github.com https://fonts.googleapis.com https://fonts.gstatic.com">
+<title>هَذِهِ أُسْرَتِي</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Petit+Formal+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 lang="ar" dir="rtl">هَذِهِ أُسْرَتِي</h1>
+  <button id="ouvrir-menu" popovertarget="menu">Menu</button>
+</header>
+
+<div id="menu" popover>
+  <button data-action="annuler">Annuler la dernière modification</button>
+  <hr>
+  <button data-action="imprimer">Imprimer sur une page</button>
+  <button data-action="pdf">Enregistrer en PDF grand format</button>
+  <button data-action="image">Enregistrer en image</button>
+  <hr>
+  <button data-action="github">Synchroniser avec GitHub</button>
+  <button data-action="exporter">Télécharger une sauvegarde</button>
+  <button data-action="importer">Restaurer une sauvegarde</button>
+</div>
+
+<main>
+  <svg id="toile" aria-label="Arbre généalogique"></svg>
+  <div id="vide" hidden>
+    <p>L'arbre est encore vierge.</p>
+    <button class="principal" data-action="premiere">Ajouter la première personne</button>
+    <p class="aide">Commence par toi : les autres cases s'ajouteront autour. Si ton arbre est déjà sur GitHub, ouvre le menu pour le retrouver.</p>
+  </div>
+</main>
+
+<ul id="legende" aria-label="Couleurs des branches"></ul>
+<div id="zoom" role="group" aria-label="Zoom">
+  <button data-action="zoom-plus" aria-label="Agrandir">+</button>
+  <button data-action="zoom-moins" aria-label="Réduire">−</button>
+  <button data-action="ajuster">Tout voir</button>
+</div>
+<div id="barre" hidden role="group" aria-label="Personne choisie">
+  <strong></strong>
+  <button data-action="modifier">Modifier</button>
+  <button data-action="reference">Point de départ</button>
+  <button data-action="supprimer">Supprimer</button>
+</div>
+<p id="etat" role="status"></p>
+
+<dialog id="fiche"><form method="dialog"></form></dialog>
+<dialog id="boite"><form method="dialog"></form></dialog>
+<input id="fichier" type="file" accept=".json,application/json" hidden>
+<div id="impression"></div>
+
+<script src="arbre.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

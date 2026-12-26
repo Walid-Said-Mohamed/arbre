@@ -1,0 +1,4 @@
+# Les données familiales ne vont jamais dans ce dépôt public
+*.json
+*.png
+*.pdf
